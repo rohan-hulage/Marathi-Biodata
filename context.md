@@ -68,7 +68,7 @@ Input types, handled in `FormField.tsx`:
 `utils/navigation.ts` is a small router with no library. It uses the query string, so refresh and shared links need no server rewrite rules. Use `components/Link.tsx` for internal links: a plain `<a>` reloads the page and loses the photo.
 
 ### Templates
-Listed in `src/data/templates.ts`: पारंपरिक (`classic`), पैठणी (`paithani`), हिरवी फुलांची (`floral-green`), गुलाबी फुलांची (`floral-pink`), आधुनिक (`modern`), साधी (`simple`). All share the markup in `BiodataPreview.tsx`; each is styled by `.template-<id>` rules in `BiodataPreview.css`. The ornaments are our own SVGs in `src/assets/templates`. The home page shows real previews with sample data.
+Listed in `src/data/templates.ts`: पारंपरिक (`classic`), पैठणी (`paithani`), हिरवी फुलांची (`floral-green`), गुलाबी फुलांची (`floral-pink`), आधुनिक (`modern`), साधी (`simple`). All share the markup in `BiodataPreview.tsx`; each is styled by `.template-<id>` rules in `BiodataPreview.css`. The ornaments are our own SVGs in `src/assets/templates`. The home page shows real previews with sample data. The form also takes the look of the selected design: colours and frame come from `.form-<id>` rules in `pages/FormPage.css`.
 
 ### PDF
 `pdfGenerator.ts` copies the preview off-screen at a fixed 700x990 px page size (A4 ratio), so the PDF does not depend on screen width. Rows that would cross a page edge move to the next page, and section titles stay with their first row. Each page is captured with `html2canvas` at 3x scale and added to the PDF with `jsPDF`, using lossless compression. Elements marked `data-pdf-hidden` (the empty photo box) are left out. The file name comes from the full name (spaces become hyphens), or `marathi-biodata` if it is empty.
@@ -100,6 +100,7 @@ src/
   pages/
     HomePage.tsx           Home page
     FormPage.tsx           Form, preview, PDF button
+    FormPage.css           Form look for every design
   components/
     BiodataForm.tsx        Renders sections from config
     FormField.tsx          Picks the input for each field type
@@ -111,6 +112,7 @@ src/
     ScaledPage.tsx         Fits the 700px page to the screen
     BiodataPreview.tsx     The biodata page; source of the PDF
     BiodataPreview.css     Page styles for every design
+    TemplateOrnaments.tsx  Flowers and borders, shared by page and form
   utils/navigation.ts      URLs and page changes
   utils/pdfGenerator.ts    Preview to PDF
 ```
@@ -124,7 +126,7 @@ src/
 2. Add its config to `data/sections.ts` so it appears in the form.
 3. Add a row in `BiodataPreview.tsx`. The preview rows are hard-coded, so without this the field will not appear in the preview or PDF.
 
-**Add a design:** add an entry to `data/templates.ts` and `.template-<id>` styles to `BiodataPreview.css`. Use CSS that `html2canvas` supports, and check a PDF with one and two pages.
+**Add a design:** add an entry to `data/templates.ts` `.template-<id>` styles to `BiodataPreview.css` and `.form-<id>` styles to `FormPage.css`. Use CSS that `html2canvas` supports, and check a PDF with one and two pages.
 
 **Commands:** `npm install`, `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`
 

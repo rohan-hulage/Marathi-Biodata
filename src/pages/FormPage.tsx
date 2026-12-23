@@ -3,11 +3,13 @@ import { BiodataPreview } from "../components/BiodataPreview";
 import { Link } from "../components/Link";
 import { PhotoUploader } from "../components/PhotoUploader";
 import { ScaledPage } from "../components/ScaledPage";
+import { TemplateOrnaments } from "../components/TemplateOrnaments";
 import { sections } from "../data/sections";
 import type { Template } from "../data/templates";
 import type { Biodata } from "../types/biodata";
 import { TEMPLATES_URL } from "../utils/navigation";
 import { generatePdf } from "../utils/pdfGenerator";
+import "./FormPage.css";
 
 type Props = {
   data: Biodata;
@@ -25,7 +27,7 @@ export function FormPage({ data, template, onChange, onPhotoChange }: Props) {
   };
 
   return (
-    <main>
+    <main className={`form-page form-${template.id}`}>
       <div className="form-page-top">
         <Link href={TEMPLATES_URL} className="back-link">
           ← सर्व डिझाईन्स
@@ -34,11 +36,20 @@ export function FormPage({ data, template, onChange, onPhotoChange }: Props) {
       </div>
       <div className="layout">
         <section className="panel form-panel">
-          <PhotoUploader
-            value={data.photoData ?? null}
-            onChange={onPhotoChange}
-          />
-          <BiodataForm sections={sections} data={data} onChange={onChange} />
+          <div className="form-sheet">
+            <TemplateOrnaments template={template} />
+            <div className="form-sheet-header" aria-hidden="true">
+              <span className="form-crest">ॐ</span>
+              <span>॥ श्री गणेशाय नमः ॥</span>
+            </div>
+            <div className="form-sheet-body">
+              <PhotoUploader
+                value={data.photoData ?? null}
+                onChange={onPhotoChange}
+              />
+              <BiodataForm sections={sections} data={data} onChange={onChange} />
+            </div>
+          </div>
         </section>
         <section className="panel preview-panel">
           <div className="template-bar">
