@@ -6,10 +6,8 @@ const PAGE_WIDTH = 700;
 const PAGE_HEIGHT = 990;
 const SCALE = 3; // Crisp text and images without blowing up file size
 
-// Space kept clear above/below a page break. The bottom value also fits the
-// frame (padding + borders of the preview) that closes the last page.
+// Space kept clear at the top of every page after the first
 const PAGE_TOP_SPACE = 48;
-const PAGE_BOTTOM_SPACE = 68;
 
 const PREVIEW_FONT = '"Noto Sans Devanagari"';
 
@@ -21,6 +19,13 @@ const paginate = (container: HTMLElement) => {
       ".preview-section-title, .preview-data-row"
     )
   );
+  const lastBlock = blocks[blocks.length - 1];
+  if (!lastBlock) return 1;
+
+  // Room for the frame that closes the last page; it differs per template
+  const bottomSpace =
+    container.getBoundingClientRect().bottom -
+    lastBlock.getBoundingClientRect().bottom;
   let contentBottom = 0;
 
   blocks.forEach((block, index) => {
@@ -32,9 +37,9 @@ const paginate = (container: HTMLElement) => {
 
     const pageEnd = (Math.floor(top / PAGE_HEIGHT) + 1) * PAGE_HEIGHT;
     const fitsOnOnePage =
-      bottom - top <= PAGE_HEIGHT - PAGE_TOP_SPACE - PAGE_BOTTOM_SPACE;
+      bottom - top <= PAGE_HEIGHT - PAGE_TOP_SPACE - bottomSpace;
 
-    if (bottom > pageEnd - PAGE_BOTTOM_SPACE && fitsOnOnePage) {
+    if (bottom > pageEnd - bottomSpace && fitsOnOnePage) {
       const spacer = document.createElement("div");
       spacer.style.height = `${pageEnd + PAGE_TOP_SPACE - top}px`;
       block.before(spacer);
@@ -44,7 +49,7 @@ const paginate = (container: HTMLElement) => {
 
   return Math.max(
     1,
-    Math.ceil((contentBottom + PAGE_BOTTOM_SPACE) / PAGE_HEIGHT)
+    Math.ceil((contentBottom + bottomSpace - 1) / PAGE_HEIGHT)
   );
 };
 

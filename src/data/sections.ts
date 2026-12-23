@@ -200,7 +200,6 @@ export const sections: SectionConfig[] = [
     fields: [
       { key: "address", label: "सध्याचा पत्ता", inputType: "textarea", rows: 3 },
       { key: "phone", label: "फोन नंबर", inputType: "tel" },
-      { key: "email", label: "ईमेल", inputType: "email" },
     ],
   },
 ];

@@ -1,0 +1,58 @@
+import { BiodataForm } from "../components/BiodataForm";
+import { BiodataPreview } from "../components/BiodataPreview";
+import { Link } from "../components/Link";
+import { PhotoUploader } from "../components/PhotoUploader";
+import { ScaledPage } from "../components/ScaledPage";
+import { sections } from "../data/sections";
+import type { Template } from "../data/templates";
+import type { Biodata } from "../types/biodata";
+import { TEMPLATES_URL } from "../utils/navigation";
+import { generatePdf } from "../utils/pdfGenerator";
+
+type Props = {
+  data: Biodata;
+  template: Template;
+  onChange: (key: keyof Biodata, value: string) => void;
+  onPhotoChange: (photo: string | null) => void;
+};
+
+export function FormPage({ data, template, onChange, onPhotoChange }: Props) {
+  const downloadPdf = async () => {
+    const fileName = (data.fullName || "marathi-biodata")
+      .replace(/\s+/g, "-")
+      .toLowerCase();
+    await generatePdf("biodata-preview-target", fileName);
+  };
+
+  return (
+    <main>
+      <div className="form-page-top">
+        <Link href={TEMPLATES_URL} className="back-link">
+          ← सर्व डिझाईन्स
+        </Link>
+        <h1>तुमची माहिती भरा</h1>
+      </div>
+      <div className="layout">
+        <section className="panel form-panel">
+          <PhotoUploader
+            value={data.photoData ?? null}
+            onChange={onPhotoChange}
+          />
+          <BiodataForm sections={sections} data={data} onChange={onChange} />
+        </section>
+        <section className="panel preview-panel">
+          <div className="template-bar">
+            <span>डिझाईन: {template.name}</span>
+            <Link href={TEMPLATES_URL}>डिझाईन बदला</Link>
+          </div>
+          <ScaledPage id="biodata-preview-target">
+            <BiodataPreview data={data} template={template} />
+          </ScaledPage>
+          <button className="primary" onClick={downloadPdf}>
+            PDF डाउनलोड करा
+          </button>
+        </section>
+      </div>
+    </main>
+  );
+}
