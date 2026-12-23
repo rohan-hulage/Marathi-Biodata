@@ -10,11 +10,22 @@ import { initialBiodata } from "./types/biodata";
 import type { Biodata } from "./types/biodata";
 
 
+// Option texts that were renamed; keeps previously saved forms valid.
+const renamedDevak: Record<string, string> = {
+  "More (मोर)": "मोर",
+  "सोने (Gold)": "सोने",
+};
+
+const loadSaved = (saved: string): Biodata => {
+  const data = { ...initialBiodata, ...JSON.parse(saved) };
+  return { ...data, devak: renamedDevak[data.devak] ?? data.devak };
+};
+
 function App() {
   const [data, setData] = useState<Biodata>(() => {
     try {
       const saved = localStorage.getItem("biodata-form");
-      return saved ? JSON.parse(saved) : initialBiodata;
+      return saved ? loadSaved(saved) : initialBiodata;
     } catch (error) {
       console.error("Error reading from local storage", error);
       return initialBiodata;
@@ -23,7 +34,8 @@ function App() {
 
   useEffect(() => {
     try {
-      const { photoData, ...dataToSave } = data;
+      // JSON.stringify drops undefined, so the photo is never stored.
+      const dataToSave = { ...data, photoData: undefined };
       localStorage.setItem("biodata-form", JSON.stringify(dataToSave));
     } catch (error) {
       console.error("Error saving to local storage", error);

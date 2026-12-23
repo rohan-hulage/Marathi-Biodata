@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("./assets/fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
+  font-display: swap;
+  /* Devanagari only: digits and English use Poppins, which has a real bold */
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF;
+}
+
 .app-shell {
   max-width: 1400px;
   margin: 0 auto;
@@ -169,7 +177,9 @@ header h1 {
 .preview-container {
   background-color: #efe6db;
   padding: 20px;
-  font-family: "Noto Sans", sans-serif;
+  font-family: "Noto Sans Devanagari", "Poppins", sans-serif;
+  /* Only the regular weight is bundled, so let the browser embolden it */
+  font-synthesis: weight;
   position: relative;
   /* aspect-ratio of A4 paper (210mm / 297mm) */
   aspect-ratio: 210 / 297;
@@ -293,8 +303,11 @@ header h1 {
 
 .preview-value {
   flex: 1;
+  min-width: 0;
   color: #1f1c19;
   font-weight: bold;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .primary {

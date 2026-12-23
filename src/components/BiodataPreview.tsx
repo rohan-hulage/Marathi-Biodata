@@ -30,7 +30,7 @@ export function BiodataPreview({ data }: Props) {
   const horoscopeRows = [
     { label: "राशी", value: data.rashi },
     { label: "नक्षत्र", value: data.nakshatra },
-    { label: "देव", value: data.devak },
+    { label: "देवक", value: data.devak },
     { label: "गोत्र", value: data.gotra },
     { label: "मंगळ", value: data.mangal },
     { label: "नाडी", value: data.nadi },
@@ -63,7 +63,7 @@ export function BiodataPreview({ data }: Props) {
       <div key={row.label} className="preview-data-row">
         <div className="preview-label">{row.label}</div>
         <div className="preview-colon">:</div>
-        <div className="preview-value">{row.value}</div>
+        <div className="preview-value">{row.value?.trim()}</div>
       </div>
     ));
 
@@ -78,7 +78,10 @@ export function BiodataPreview({ data }: Props) {
             <div className="preview-details-column">
               {renderRows(personalRows)}
             </div>
-            <div className="preview-photo-panel">
+            <div
+              className="preview-photo-panel"
+              data-pdf-hidden={data.photoData ? undefined : true}
+            >
               {data.photoData ? (
                 <img src={data.photoData} alt="Photo" />
               ) : (

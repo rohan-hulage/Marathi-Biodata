@@ -36,7 +36,7 @@ export const sections: SectionConfig[] = [
     fields: [
       {
         key: "rashi",
-        label: "राशि",
+        label: "राशी",
         inputType: "select",
         options: [
           "मेष",
@@ -99,9 +99,9 @@ export const sections: SectionConfig[] = [
           "कळंब",
           "चिंच",
           "नाग",
-          "More (मोर)",
+          "मोर",
           "सूर्यफूल",
-          "सोने (Gold)",
+          "सोने",
           "हळद",
           "इतर",
         ],
