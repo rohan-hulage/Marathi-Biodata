@@ -1,0 +1,247 @@
+/* The form takes the look of the selected template. Each .form-<id> block sets
+   the colours; the frame rules further down add its border and ornaments. */
+
+.form-page {
+  --accent: #7d1b18;
+  --accent-text: #ffffff;
+  --title: #a85f1f;
+  --label: #633c1e;
+  --line: #d5a15c;
+  --paper: #fffaf4;
+  --field: #ffffff;
+  --crest-bg: #f5c37f;
+  --crest-text: #7d1b18;
+  --crest-line: #d47e2e;
+  --radius: 0.75rem;
+}
+
+.form-paithani {
+  --accent: #7a1250;
+  --title: #7a1250;
+  --label: #1b664b;
+  --line: #e3b04b;
+  --paper: #fffaf0;
+  --crest-bg: #7a1250;
+  --crest-text: #f7d88f;
+  --crest-line: #e3b04b;
+}
+
+.form-floral-green {
+  --accent: #2f6b3f;
+  --title: #25593a;
+  --label: #7a5a14;
+  --line: #d0a850;
+  --paper: #fffdf3;
+  --crest-bg: #2f6b3f;
+  --crest-text: #fbe7ae;
+  --crest-line: #c1912f;
+}
+
+.form-floral-pink {
+  --accent: #a62f55;
+  --title: #a62f55;
+  --label: #7d4a5a;
+  --line: #eba9bb;
+  --paper: #fff8f9;
+  --crest-bg: #fbdce4;
+  --crest-text: #a62f55;
+  --crest-line: #d9708f;
+  --radius: 1.25rem;
+}
+
+.form-modern {
+  --accent: #1f3a5f;
+  --title: #1f3a5f;
+  --label: #56677c;
+  --line: #b9c7d8;
+  --paper: #ffffff;
+  --crest-bg: #1f3a5f;
+  --crest-text: #f1d49b;
+  --crest-line: #d9b36c;
+  --radius: 0.25rem;
+}
+
+.form-simple {
+  --accent: #222222;
+  --title: #222222;
+  --label: #555555;
+  --line: #999999;
+  --paper: #ffffff;
+  --crest-bg: #ffffff;
+  --crest-text: #222222;
+  --crest-line: #ffffff;
+  --radius: 0;
+}
+
+.form-page h1,
+.form-page .back-link,
+.form-page .template-bar a {
+  color: var(--accent);
+}
+
+.form-page .primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.form-page .form-panel {
+  padding: 0.75rem;
+}
+
+.form-sheet {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.form-sheet-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.25rem 1rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--title);
+}
+
+.form-crest {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--crest-line);
+  border-radius: 50%;
+  background: var(--crest-bg);
+  color: var(--crest-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.form-sheet-body {
+  position: relative;
+  padding: 0.5rem 1.25rem 1.5rem;
+}
+
+.form-sheet .form-section h2 {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--title);
+}
+
+.form-sheet .grid label,
+.form-sheet .photo-field {
+  color: var(--label);
+}
+
+.form-sheet .grid input,
+.form-sheet .grid textarea,
+.form-sheet .grid select,
+.form-sheet .photo-field input {
+  border-color: var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: #1f1c19;
+}
+
+.form-sheet .grid input:focus,
+.form-sheet .grid textarea:focus,
+.form-sheet .grid select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.form-sheet .photo-uploader {
+  border-color: var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.form-sheet .photo-frame {
+  border-color: var(--line);
+  border-radius: var(--radius);
+}
+
+.form-sheet .ghost {
+  color: var(--accent);
+}
+
+/* ---- Frames ---- */
+.form-classic .form-sheet {
+  border: 10px solid #7d1b18;
+  border-radius: 12px;
+  outline: 2px solid #d5a15c;
+  outline-offset: -18px;
+}
+
+.form-classic .form-sheet-body {
+  padding: 0.5rem 1.5rem 2rem;
+}
+
+.form-paithani .form-sheet {
+  padding: 2.75rem 0;
+  border: 0 solid #7a1250;
+  border-width: 0 8px;
+  box-shadow: inset 3px 0 #e3b04b, inset -3px 0 #e3b04b;
+}
+
+.form-sheet .preview-band {
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+.form-floral-green .form-sheet,
+.form-floral-pink .form-sheet {
+  padding: 0.5rem 0 4.5rem;
+  border: 2px solid var(--line);
+}
+
+.form-sheet .preview-corner {
+  width: 110px;
+  height: 110px;
+}
+
+.form-sheet .preview-corner-tl,
+.form-sheet .preview-corner-tr { top: -4px; }
+.form-sheet .preview-corner-bl,
+.form-sheet .preview-corner-br { bottom: -4px; }
+.form-sheet .preview-corner-tl,
+.form-sheet .preview-corner-bl { left: -4px; }
+.form-sheet .preview-corner-tr,
+.form-sheet .preview-corner-br { right: -4px; }
+
+.form-floral-green .form-sheet-body,
+.form-floral-pink .form-sheet-body {
+  padding-top: 1.25rem;
+}
+
+.form-modern .form-sheet {
+  border: 1px solid var(--line);
+}
+
+.form-modern .form-sheet-header {
+  margin-bottom: 1rem;
+  background: #1f3a5f;
+  color: #f1d49b;
+}
+
+.form-modern .form-section h2 {
+  padding: 0.35rem 0.75rem;
+  border-bottom: 0;
+  border-left: 4px solid #d9b36c;
+  background: #eaf0f7;
+}
+
+.form-simple .form-sheet {
+  border: 1px solid #222222;
+}
+
+@media (max-width: 600px) {
+  .form-page .form-panel {
+    padding: 0.4rem;
+  }
+
+  .form-sheet-body {
+    padding-inline: 1rem;
+  }
+}

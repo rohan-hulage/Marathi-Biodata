@@ -1,5 +1,6 @@
 import type { Biodata } from "../types/biodata";
 import type { Template } from "../data/templates";
+import { TemplateOrnaments } from "./TemplateOrnaments";
 import "./BiodataPreview.css";
 
 type Props = {
@@ -71,24 +72,7 @@ export function BiodataPreview({ data, template }: Props) {
   return (
     <div className={`preview-container template-${template.id}`}>
       <div className="preview-outer-border">
-        {template.corner &&
-          ["tl", "tr", "bl", "br"].map((corner) => (
-            <img
-              key={corner}
-              className={`preview-ornament preview-corner preview-corner-${corner}`}
-              src={template.corner}
-              alt=""
-            />
-          ))}
-        {template.band &&
-          ["top", "bottom"].map((edge) => (
-            <img
-              key={edge}
-              className={`preview-ornament preview-band preview-band-${edge}`}
-              src={template.band}
-              alt=""
-            />
-          ))}
+        <TemplateOrnaments template={template} />
         <div className="preview-inner-border">
           <div className="preview-header">
             <div className="preview-crest">ॐ</div>
