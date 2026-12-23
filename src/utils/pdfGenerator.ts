@@ -19,13 +19,14 @@ const paginate = (container: HTMLElement) => {
       ".preview-section-title, .preview-data-row"
     )
   );
-  const lastBlock = blocks[blocks.length - 1];
-  if (!lastBlock) return 1;
+  if (blocks.length === 0) return 1;
 
-  // Room for the frame that closes the last page; it differs per template
-  const bottomSpace =
-    container.getBoundingClientRect().bottom -
-    lastBlock.getBoundingClientRect().bottom;
+  // Room for the frame that closes the last page; it differs per template.
+  // Columns can end at different heights, so use the lowest row.
+  const lowest = Math.max(
+    ...blocks.map((block) => block.getBoundingClientRect().bottom)
+  );
+  const bottomSpace = container.getBoundingClientRect().bottom - lowest;
   let contentBottom = 0;
 
   blocks.forEach((block, index) => {
@@ -44,7 +45,10 @@ const paginate = (container: HTMLElement) => {
       spacer.style.height = `${pageEnd + PAGE_TOP_SPACE - top}px`;
       block.before(spacer);
     }
-    contentBottom = block.getBoundingClientRect().bottom - origin;
+    contentBottom = Math.max(
+      contentBottom,
+      block.getBoundingClientRect().bottom - origin
+    );
   });
 
   return Math.max(

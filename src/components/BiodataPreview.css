@@ -43,21 +43,6 @@
   flex: 1;
 }
 
-.preview-crest {
-  width: 50px;
-  height: 50px;
-  border-radius: 25px;
-  background-color: #f5c37f;
-  border: 2px solid #d47e2e;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0 auto 8px;
-  color: #7d1b18;
-  font-size: 20px;
-  font-weight: bold;
-}
-
 .preview-mantra {
   text-align: center;
   color: #b4682f;
@@ -119,8 +104,29 @@
 
 .preview-data-row {
   display: flex;
+  gap: 20px;
   margin-bottom: 3px;
   font-size: 11px;
+}
+
+.preview-cell {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.preview-ganpati {
+  display: block;
+  width: 78px;
+  height: 80px;
+  margin: 0 auto 4px;
+}
+
+.preview-name {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.4;
 }
 
 .preview-label {
@@ -194,12 +200,6 @@
 .template-floral-green .preview-outer-border { border-color: #c1912f; }
 .template-floral-green .preview-inner-border { border-color: #2f6b3f; }
 
-.template-floral-green .preview-crest {
-  background-color: #2f6b3f;
-  border-color: #c1912f;
-  color: #fbe7ae;
-}
-
 .template-floral-green .preview-mantra,
 .template-floral-green .preview-subtitle,
 .template-floral-green .preview-section-title { color: #25593a; }
@@ -217,19 +217,12 @@
 .template-floral-pink .preview-outer-border { border-color: #e58aa5; }
 .template-floral-pink .preview-inner-border { border-color: #f3c3cf; }
 
-.template-floral-pink .preview-crest {
-  background-color: #fbdce4;
-  border-color: #d9708f;
-  color: #a62f55;
-}
-
 .template-floral-pink .preview-mantra,
 .template-floral-pink .preview-subtitle,
 .template-floral-pink .preview-section-title { color: #a62f55; }
 .template-floral-pink .preview-section-title { border-color: #f0b9c7; }
 .template-floral-pink .preview-label,
 .template-floral-pink .preview-colon { color: #7d4a5a; }
-.template-floral-pink .preview-top-row { flex-direction: row-reverse; gap: 24px; }
 .template-floral-pink .preview-photo-panel { border-color: #d9708f; border-radius: 20px; }
 
 /* ---- Paithani ---- */
@@ -248,18 +241,12 @@
   border-width: 0 4px;
   border-radius: 0;
   background: #fffaf0;
-  padding: 76px 36px 80px;
+  padding: 68px 36px 72px;
 }
 
 .preview-band { left: -12px; width: 700px; height: 64px; }
 .preview-band-top { top: 0; }
 .preview-band-bottom { bottom: 0; transform: scale(1, -1); }
-
-.template-paithani .preview-crest {
-  background-color: #7a1250;
-  border-color: #e3b04b;
-  color: #f7d88f;
-}
 
 .template-paithani .preview-mantra { color: #1f7a5a; }
 .template-paithani .preview-subtitle,
@@ -280,43 +267,26 @@
 }
 
 .template-modern .preview-inner-border {
+  display: flex;
+  flex-direction: column;
   border: 0;
   border-radius: 0;
   background: #ffffff;
-  padding: 0 44px 48px;
+  padding: 0;
 }
 
 .template-modern .preview-header {
-  margin: 0 -44px 22px;
-  padding: 20px 44px 16px;
-  background: #1f3a5f;
+  padding: 14px 0 12px;
+  border-bottom: 3px solid #d9b36c;
+  background: #ffffff;
 }
 
-.template-modern .preview-crest {
-  background-color: #1f3a5f;
-  border-color: #d9b36c;
-  color: #f1d49b;
-}
-
-.template-modern .preview-mantra { color: #f1d49b; }
-.template-modern .preview-subtitle { margin-bottom: 0; color: #ffffff; }
-
-.template-modern .preview-section-title {
-  margin: 10px 0 7px;
-  padding: 4px 10px;
-  border-bottom: 0;
-  border-left: 4px solid #d9b36c;
-  background: #eaf0f7;
-  color: #1f3a5f;
-}
-
-.template-modern .preview-label,
+.template-modern .preview-mantra { margin-bottom: 0; color: #1f3a5f; }
+.template-modern .preview-label { color: #56677c; }
 .template-modern .preview-colon { color: #56677c; }
-.template-modern .preview-top-row { flex-direction: row-reverse; gap: 24px; }
-.template-modern .preview-photo-panel { border-color: #1f3a5f; border-radius: 4px; }
 
 /* ---- Simple ---- */
-.template-simple { padding: 24px; background: #ffffff; }
+.template-simple { padding: 18px; background: #ffffff; }
 
 .template-simple .preview-outer-border {
   border: 1px solid #222222;
@@ -329,18 +299,9 @@
   border: 0;
   border-radius: 0;
   background: #ffffff;
-  padding: 24px 36px 36px;
+  padding: 16px 36px 28px;
 }
 
-.template-simple .preview-crest {
-  height: 34px;
-  margin-bottom: 4px;
-  border: 0;
-  background-color: #ffffff;
-  font-size: 26px;
-}
-
-.template-simple .preview-crest,
 .template-simple .preview-mantra,
 .template-simple .preview-subtitle,
 .template-simple .preview-section-title { color: #222222; }
@@ -348,3 +309,128 @@
 .template-simple .preview-label,
 .template-simple .preview-colon { color: #555555; }
 .template-simple .preview-photo-panel { border: 1px solid #222222; border-radius: 0; }
+
+/* ==== Layouts: how each template arranges the details ==== */
+
+/* Paithani: photo and name centred, two columns */
+.layout-centered .preview-photo-panel { margin: 0 auto 4px; }
+.layout-centered .preview-name { margin-bottom: 4px; text-align: center; color: #7a1250; }
+
+.layout-centered .preview-section-title {
+  margin: 8px 0 5px;
+  padding: 0;
+  border-bottom: 0;
+  border-top: 1px solid #e3b04b;
+  text-align: center;
+}
+
+.layout-centered .preview-section-title span {
+  display: inline-block;
+  padding: 2px 18px 3px;
+  background: #7a1250;
+  color: #f7d88f;
+}
+
+.layout-centered .preview-label { width: 96px; }
+
+/* Green floral: sections side by side */
+.layout-paired .preview-top-row { gap: 28px; margin: 8px 0 6px; }
+.layout-paired .preview-name { color: #25593a; }
+.layout-paired .preview-pair { display: flex; gap: 28px; }
+.layout-paired .preview-section { flex: 1; min-width: 0; }
+
+.layout-paired .preview-pair .preview-section-title {
+  margin: 12px 0 7px;
+  padding: 3px 10px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: #2f6b3f;
+  color: #fbe7ae;
+}
+
+.layout-paired .preview-pair .preview-label { width: 92px; }
+
+.layout-paired .preview-data-row {
+  margin-bottom: 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px dotted #d9bd7a;
+}
+
+/* Pink floral: label above value */
+.layout-stacked .preview-name {
+  margin: 2px 0 12px;
+  text-align: center;
+  color: #a62f55;
+}
+
+.layout-stacked .preview-top-row { gap: 24px; }
+.layout-stacked .preview-section-title { margin: 7px 0 5px; }
+.layout-stacked .preview-data-row { margin-bottom: 4px; }
+
+.layout-stacked .preview-cell {
+  display: block;
+  padding-left: 8px;
+  border-left: 2px solid #f0b9c7;
+}
+
+.layout-stacked .preview-cell:empty { border-color: transparent; }
+.layout-stacked .preview-colon { display: none; }
+.layout-stacked .preview-label { width: auto; font-size: 9px; line-height: 1.4; }
+.layout-stacked .preview-value { font-size: 12px; line-height: 1.4; }
+
+/* Modern: side strip */
+.layout-sidebar .preview-split { display: flex; flex: 1; }
+
+.layout-sidebar .preview-sidebar {
+  width: 210px;
+  flex-shrink: 0;
+  padding: 24px 22px 40px;
+  background: #1f3a5f;
+}
+
+.layout-sidebar .preview-main { flex: 1; min-width: 0; padding: 22px 36px 40px 30px; }
+.layout-sidebar .preview-photo-panel { margin: 0 auto 14px; border-color: #d9b36c; border-radius: 4px; }
+
+.layout-sidebar .preview-name {
+  font-size: 25px;
+  color: #1f3a5f;
+}
+
+.layout-sidebar .preview-section-title {
+  margin: 14px 0 8px;
+  border-bottom: 2px solid #d9b36c;
+  color: #1f3a5f;
+}
+
+.layout-sidebar .preview-main .preview-data-row { margin-bottom: 6px; }
+.layout-sidebar .preview-sidebar .preview-section-title { color: #f1d49b; }
+.layout-sidebar .preview-sidebar .preview-label { width: 56px; color: #b9c9dd; }
+.layout-sidebar .preview-sidebar .preview-colon { color: #b9c9dd; }
+.layout-sidebar .preview-sidebar .preview-value { color: #ffffff; }
+
+/* Simple: ruled table */
+.layout-table .preview-top-row { gap: 16px; }
+
+.layout-table .preview-ganpati { width: 70px; height: 72px; }
+.layout-table .preview-section + .preview-section { margin-top: 8px; }
+
+/* Full borders that overlap, so a row is closed on both sides of a page break */
+.layout-table .preview-section-title,
+.layout-table .preview-data-row {
+  margin: 0 0 -1px;
+  border: 1px solid #999999;
+}
+
+.layout-table .preview-section-title {
+  padding: 2px 8px 3px;
+  background: #eeeeee;
+}
+
+.layout-table .preview-label {
+  width: 130px;
+  padding: 2px 8px;
+  border-right: 1px solid #999999;
+}
+
+.layout-table .preview-colon { display: none; }
+.layout-table .preview-value { padding: 2px 8px; }

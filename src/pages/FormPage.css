@@ -9,9 +9,6 @@
   --line: #d5a15c;
   --paper: #fffaf4;
   --field: #ffffff;
-  --crest-bg: #f5c37f;
-  --crest-text: #7d1b18;
-  --crest-line: #d47e2e;
   --radius: 0.75rem;
 }
 
@@ -21,9 +18,6 @@
   --label: #1b664b;
   --line: #e3b04b;
   --paper: #fffaf0;
-  --crest-bg: #7a1250;
-  --crest-text: #f7d88f;
-  --crest-line: #e3b04b;
 }
 
 .form-floral-green {
@@ -32,9 +26,6 @@
   --label: #7a5a14;
   --line: #d0a850;
   --paper: #fffdf3;
-  --crest-bg: #2f6b3f;
-  --crest-text: #fbe7ae;
-  --crest-line: #c1912f;
 }
 
 .form-floral-pink {
@@ -43,9 +34,6 @@
   --label: #7d4a5a;
   --line: #eba9bb;
   --paper: #fff8f9;
-  --crest-bg: #fbdce4;
-  --crest-text: #a62f55;
-  --crest-line: #d9708f;
   --radius: 1.25rem;
 }
 
@@ -55,9 +43,6 @@
   --label: #56677c;
   --line: #b9c7d8;
   --paper: #ffffff;
-  --crest-bg: #1f3a5f;
-  --crest-text: #f1d49b;
-  --crest-line: #d9b36c;
   --radius: 0.25rem;
 }
 
@@ -67,9 +52,6 @@
   --label: #555555;
   --line: #999999;
   --paper: #ffffff;
-  --crest-bg: #ffffff;
-  --crest-text: #222222;
-  --crest-line: #ffffff;
   --radius: 0;
 }
 
@@ -104,17 +86,9 @@
   color: var(--title);
 }
 
-.form-crest {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 2px solid var(--crest-line);
-  border-radius: 50%;
-  background: var(--crest-bg);
-  color: var(--crest-text);
-  font-size: 1.25rem;
-  font-weight: 600;
+.form-ganpati {
+  width: 88px;
+  height: 90px;
 }
 
 .form-sheet-body {
@@ -221,8 +195,7 @@
 
 .form-modern .form-sheet-header {
   margin-bottom: 1rem;
-  background: #1f3a5f;
-  color: #f1d49b;
+  border-bottom: 3px solid #d9b36c;
 }
 
 .form-modern .form-section h2 {

@@ -53,7 +53,7 @@ Input types, handled in `FormField.tsx`:
 
 ### Preview
 - The page is always 700px wide and is scaled to fit the screen (`ScaledPage.tsx`), so it matches the PDF.
-- Every design has the ॐ crest and "॥ श्री गणेशाय नमः ॥".
+- Every design has Ganapati at the top (`ganpati.svg`, or `ganpati-mono.svg` for साधी) and "॥ श्री गणेशाय नमः ॥".
 - Empty fields are hidden. Every section except Personal is hidden when it has no values.
 - Line breaks typed in multi-line fields are kept.
 - Marathi text uses the bundled Noto Sans Devanagari (regular weight; bold is synthesised). English and digits use Poppins.
@@ -68,7 +68,18 @@ Input types, handled in `FormField.tsx`:
 `utils/navigation.ts` is a small router with no library. It uses the query string, so refresh and shared links need no server rewrite rules. Use `components/Link.tsx` for internal links: a plain `<a>` reloads the page and loses the photo.
 
 ### Templates
-Listed in `src/data/templates.ts`: पारंपरिक (`classic`), पैठणी (`paithani`), हिरवी फुलांची (`floral-green`), गुलाबी फुलांची (`floral-pink`), आधुनिक (`modern`), साधी (`simple`). All share the markup in `BiodataPreview.tsx`; each is styled by `.template-<id>` rules in `BiodataPreview.css`. The ornaments are our own SVGs in `src/assets/templates`. The home page shows real previews with sample data. The form also takes the look of the selected design: colours and frame come from `.form-<id>` rules in `pages/FormPage.css`.
+Listed in `src/data/templates.ts`. Each has its own look and its own `layout`, which decides how the details are arranged:
+
+| Template | `id` | `layout` | Arrangement |
+|---|---|---|---|
+| पारंपरिक | `classic` | `list` | One list, photo on the right |
+| पैठणी | `paithani` | `centered` | Photo and name centred, two columns |
+| हिरवी फुलांची | `floral-green` | `paired` | Photo on the left, sections side by side |
+| गुलाबी फुलांची | `floral-pink` | `stacked` | Small label above each value, two or three columns |
+| आधुनिक | `modern` | `sidebar` | Navy strip with photo, contact and horoscope |
+| साधी | `simple` | `table` | Ruled table |
+
+Layouts are in `Details` in `BiodataPreview.tsx`, styled by `.layout-<name>` (arrangement) and `.template-<id>` (colours, frame) rules in `BiodataPreview.css`. The ornaments are our own SVGs in `src/assets/templates`. The home page shows real previews with sample data. The form also takes the look of the selected design: colours and frame come from `.form-<id>` rules in `pages/FormPage.css`.
 
 ### PDF
 `pdfGenerator.ts` copies the preview off-screen at a fixed 700x990 px page size (A4 ratio), so the PDF does not depend on screen width. Rows that would cross a page edge move to the next page, and section titles stay with their first row. Each page is captured with `html2canvas` at 3x scale and added to the PDF with `jsPDF`, using lossless compression. Elements marked `data-pdf-hidden` (the empty photo box) are left out. The file name comes from the full name (spaces become hyphens), or `marathi-biodata` if it is empty.
@@ -124,9 +135,9 @@ src/
 **Add a field** (all three steps are needed):
 1. Add the key to `Biodata` and `initialBiodata` in `types/biodata.ts`.
 2. Add its config to `data/sections.ts` so it appears in the form.
-3. Add a row in `BiodataPreview.tsx`. The preview rows are hard-coded, so without this the field will not appear in the preview or PDF.
+3. Add a row in `getDetails` in `BiodataPreview.tsx`; every layout picks it up. The preview rows are hard-coded, so without this the field will not appear in the preview or PDF.
 
-**Add a design:** add an entry to `data/templates.ts` `.template-<id>` styles to `BiodataPreview.css` and `.form-<id>` styles to `FormPage.css`. Use CSS that `html2canvas` supports, and check a PDF with one and two pages.
+**Add a design:** add an entry to `data/templates.ts` (reuse a `layout` or add a new one) `.template-<id>` styles to `BiodataPreview.css` and `.form-<id>` styles to `FormPage.css`. Use CSS that `html2canvas` supports, and check a PDF with one and two pages.
 
 **Commands:** `npm install`, `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`
 
