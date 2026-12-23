@@ -43,7 +43,8 @@ const paginate = (container: HTMLElement) => {
     if (bottom > pageEnd - bottomSpace && fitsOnOnePage) {
       const spacer = document.createElement("div");
       spacer.style.height = `${pageEnd + PAGE_TOP_SPACE - top}px`;
-      block.before(spacer);
+      // Move the section's own frame along with its title
+      (isTitle ? block.parentElement ?? block : block).before(spacer);
     }
     contentBottom = Math.max(
       contentBottom,

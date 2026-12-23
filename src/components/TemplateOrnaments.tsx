@@ -4,10 +4,17 @@ type Props = {
   template: Template;
 };
 
-/** Corner flowers or border bands; used by the biodata page and the form. */
+/** Corner art, border bands or garland; used by the biodata page and the form. */
 export function TemplateOrnaments({ template }: Props) {
   return (
     <>
+      {template.top && (
+        <img
+          className="preview-ornament preview-band preview-band-top"
+          src={template.top}
+          alt=""
+        />
+      )}
       {template.corner &&
         ["tl", "tr", "bl", "br"].map((corner) => (
           <img

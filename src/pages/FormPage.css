@@ -55,6 +55,60 @@
   --radius: 0;
 }
 
+.form-toran {
+  --accent: #b5381f;
+  --title: #b5381f;
+  --label: #4d7a35;
+  --line: #f0b429;
+  --paper: #fffcf2;
+  --radius: 0.75rem;
+}
+
+.form-warli {
+  --accent: #8c3f22;
+  --title: #8c3f22;
+  --label: #8a5a3c;
+  --line: #b98565;
+  --paper: #fbf1e2;
+  --radius: 0;
+}
+
+.form-mandala {
+  --accent: #0f5c5c;
+  --title: #0f5c5c;
+  --label: #8a6a1c;
+  --line: #d3a13b;
+  --paper: #fbfaf3;
+  --radius: 0.75rem;
+}
+
+.form-peacock {
+  --accent: #0b5d7a;
+  --title: #0b5d7a;
+  --label: #2e7d62;
+  --line: #8cc5b0;
+  --paper: #f7fbf8;
+  --radius: 0.5rem;
+}
+
+.form-royal {
+  --accent: #14213d;
+  --title: #e6c06e;
+  --label: #e3d3a8;
+  --line: #d8ad55;
+  --paper: #14213d;
+  --radius: 0.25rem;
+}
+
+.form-patrika {
+  --accent: #b3202a;
+  --title: #b3202a;
+  --label: #7a4a12;
+  --line: #dca02c;
+  --paper: #fff7df;
+  --radius: 0.25rem;
+}
+
 .form-page h1,
 .form-page .back-link,
 .form-page .template-bar a {
@@ -208,6 +262,44 @@
 .form-simple .form-sheet {
   border: 1px solid #222222;
 }
+
+.form-toran .form-sheet { padding-top: 3.25rem; border-bottom: 10px solid #b5381f; }
+.form-warli .form-sheet { padding: 2.75rem 0; }
+
+.form-mandala .form-sheet { padding-bottom: 5rem; border: 2px solid var(--line); }
+.form-mandala .preview-corner-tr,
+.form-mandala .preview-corner-bl,
+.form-peacock .preview-corner-bl,
+.form-peacock .preview-corner-br { display: none; }
+
+.form-mandala .form-sheet .preview-corner,
+.form-peacock .form-sheet .preview-corner { width: 120px; height: 120px; }
+
+.form-mandala .preview-corner-tl,
+.form-peacock .preview-corner-tl { top: 0; left: 0; }
+.form-peacock .preview-corner-tr { top: 0; right: 0; }
+.form-mandala .preview-corner-br { bottom: 0; right: 0; }
+
+.form-peacock .form-sheet {
+  border: 6px solid #0b5d7a;
+  outline: 1px solid #d9a520;
+  outline-offset: -10px;
+}
+
+.form-royal .form-sheet { padding: 1.25rem 0.5rem 4rem; }
+.form-royal .photo-field small,
+.form-royal .form-sheet .ghost { color: var(--title); }
+
+.form-patrika .form-sheet {
+  border: 12px solid #b3202a;
+  outline: 3px double #dca02c;
+  outline-offset: -20px;
+}
+
+.form-patrika .form-sheet-body { padding: 0.5rem 1.5rem 2rem; }
+
+.form-deity { display: flex; align-items: flex-end; gap: 1rem; }
+.form-flank { width: 54px; height: 66px; }
 
 @media (max-width: 600px) {
   .form-page .form-panel {

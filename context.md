@@ -12,7 +12,7 @@ A single-page web app for making a Marathi marriage biodata (मराठी व
 
 ## 2. User flow
 
-1. On the home page, choose one of six designs.
+1. On the home page, choose one of twelve designs.
 2. Upload a profile photo (optional).
 3. Fill in five sections of details. No field is mandatory.
 4. Check the live preview beside the form (below it on screens up to 1024px wide). **डिझाईन बदला** changes the design without losing any details.
@@ -78,8 +78,14 @@ Listed in `src/data/templates.ts`. Each has its own look and its own `layout`, w
 | गुलाबी फुलांची | `floral-pink` | `stacked` | Small label above each value, two or three columns |
 | आधुनिक | `modern` | `sidebar` | Navy strip with photo, contact and horoscope |
 | साधी | `simple` | `table` | Ruled table |
+| लग्नपत्रिका | `patrika` | `axis` | Labels and values meet at a centre line; kalash beside Ganapati |
+| तोरण | `toran` | `gutter` | Section titles in a left column; marigold garland on top |
+| राजेशाही | `royal` | `arch` | Dark page, arched photo between the personal details |
+| मोरपंख | `peacock` | `tiles` | Every detail in a small tile |
+| वारली | `warli` | `cards` | A framed box for every section |
+| मंडल | `mandala` | `aside` | Strip on the right with photo, horoscope and contact |
 
-Layouts are in `Details` in `BiodataPreview.tsx`, styled by `.layout-<name>` (arrangement) and `.template-<id>` (colours, frame) rules in `BiodataPreview.css`. The ornaments are our own SVGs in `src/assets/templates`. The home page shows real previews with sample data. The form also takes the look of the selected design: colours and frame come from `.form-<id>` rules in `pages/FormPage.css`.
+Layouts are in `Details` in `BiodataPreview.tsx`, styled by `.layout-<name>` (arrangement) and `.template-<id>` (colours, frame) rules in `BiodataPreview.css`. The six newest set `--p-*` colour variables, which is the easiest way to add another. The ornaments are our own SVGs in `src/assets/templates`. The home page shows real previews with sample data. The form also takes the look of the selected design: colours and frame come from `.form-<id>` rules in `pages/FormPage.css`.
 
 ### PDF
 `pdfGenerator.ts` copies the preview off-screen at a fixed 700x990 px page size (A4 ratio), so the PDF does not depend on screen width. Rows that would cross a page edge move to the next page, and section titles stay with their first row. Each page is captured with `html2canvas` at 3x scale and added to the PDF with `jsPDF`, using lossless compression. Elements marked `data-pdf-hidden` (the empty photo box) are left out. The file name comes from the full name (spaces become hyphens), or `marathi-biodata` if it is empty.

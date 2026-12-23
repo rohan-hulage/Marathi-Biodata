@@ -39,7 +39,15 @@ export function FormPage({ data, template, onChange, onPhotoChange }: Props) {
           <div className="form-sheet">
             <TemplateOrnaments template={template} />
             <div className="form-sheet-header" aria-hidden="true">
-              <img className="form-ganpati" src={template.ganpati} alt="" />
+              <div className="form-deity">
+                {template.flank && (
+                  <img className="form-flank" src={template.flank} alt="" />
+                )}
+                <img className="form-ganpati" src={template.ganpati} alt="" />
+                {template.flank && (
+                  <img className="form-flank" src={template.flank} alt="" />
+                )}
+              </div>
               <span>॥ श्री गणेशाय नमः ॥</span>
             </div>
             <div className="form-sheet-body">

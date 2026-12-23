@@ -69,7 +69,7 @@ const getDetails = (data: Biodata) => {
   return { personal, horoscope, career, family, contact };
 };
 
-type Columns = 1 | 2 | 3;
+type Columns = 1 | 2 | 3 | 4;
 
 /** Groups rows into lines; a wide row always gets its own line. */
 const toLines = (rows: Row[], columns: Columns) => {
@@ -107,22 +107,24 @@ function Section({ title, rows, columns = 1 }: SectionProps) {
           <span>{title}</span>
         </div>
       )}
-      {toLines(filled, columns).map((line) => (
-        <div key={line[0].label} className="preview-data-row">
-          {line.map((row) => (
-            <div key={row.label} className="preview-cell">
-              <div className="preview-label">{row.label}</div>
-              <div className="preview-colon">:</div>
-              <div className="preview-value">{row.value?.trim()}</div>
-            </div>
-          ))}
-          {/* Empty cells keep the columns aligned on a part-filled line */}
-          {!line[0].wide &&
-            Array.from({ length: columns - line.length }, (_, index) => (
-              <div key={index} className="preview-cell" />
+      <div className="preview-rows">
+        {toLines(filled, columns).map((line) => (
+          <div key={line[0].label} className="preview-data-row">
+            {line.map((row) => (
+              <div key={row.label} className="preview-cell">
+                <div className="preview-label">{row.label}</div>
+                <div className="preview-colon">:</div>
+                <div className="preview-value">{row.value?.trim()}</div>
+              </div>
             ))}
-        </div>
-      ))}
+            {/* Empty cells keep the columns aligned on a part-filled line */}
+            {!line[0].wide &&
+              Array.from({ length: columns - line.length }, (_, index) => (
+                <div key={index} className="preview-cell" />
+              ))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -228,6 +230,126 @@ function Details({ data, template }: Props) {
         </div>
       );
 
+    // Section titles in their own column on the left
+    case "gutter":
+      return (
+        <>
+          <div className="preview-top-row">
+            {photo}
+            <div className="preview-details-column">
+              {name}
+              <Section rows={personal} />
+            </div>
+          </div>
+          <Section title={TITLES.horoscope} rows={horoscope} columns={2} />
+          <Section title={TITLES.career} rows={career} columns={2} />
+          <Section title={TITLES.family} rows={family} columns={2} />
+          <Section title={TITLES.contact} rows={contact} columns={2} />
+        </>
+      );
+
+    // A framed box for every section
+    case "cards":
+      return (
+        <>
+          {name}
+          <div className="preview-top-row">
+            <div className="preview-details-column">
+              <Section title={TITLES.personal} rows={personal} columns={2} />
+            </div>
+            {photo}
+          </div>
+          <div className="preview-pair">
+            <div className="preview-column">
+              <Section title={TITLES.horoscope} rows={horoscope} />
+              <Section title={TITLES.contact} rows={contact} />
+            </div>
+            <div className="preview-column">
+              <Section title={TITLES.career} rows={career} />
+              <Section title={TITLES.family} rows={family} />
+            </div>
+          </div>
+        </>
+      );
+
+    // Light strip on the right with photo, horoscope and contact
+    case "aside":
+      return (
+        <div className="preview-split">
+          <div className="preview-main">
+            {name}
+            <Section title={TITLES.personal} rows={personal} />
+            <Section title={TITLES.career} rows={career} />
+            <Section title={TITLES.family} rows={family} />
+          </div>
+          <div className="preview-sidebar">
+            {photo}
+            <Section title={TITLES.horoscope} rows={horoscope} />
+            <Section title={TITLES.contact} rows={contact} />
+          </div>
+        </div>
+      );
+
+    // Every detail in its own small tile
+    case "tiles":
+      return (
+        <>
+          {name}
+          <div className="preview-top-row">
+            {photo}
+            <div className="preview-details-column">
+              <Section rows={personal} columns={2} />
+            </div>
+          </div>
+          <Section title={TITLES.horoscope} rows={horoscope} columns={4} />
+          <Section title={TITLES.career} rows={career} columns={2} />
+          <Section title={TITLES.family} rows={family} columns={2} />
+          <Section title={TITLES.contact} rows={contact} columns={2} />
+        </>
+      );
+
+    // Arched photo in the middle, personal details on both sides
+    case "arch": {
+      const filled = personal.filter((row) => row.value?.trim());
+      const half = Math.ceil(filled.length / 2);
+      return (
+        <>
+          {name}
+          <div className="preview-top-row">
+            <div className="preview-details-column">
+              <Section rows={filled.slice(0, half)} />
+            </div>
+            {photo}
+            <div className="preview-details-column">
+              <Section rows={filled.slice(half)} />
+            </div>
+          </div>
+          <Section title={TITLES.horoscope} rows={horoscope} columns={2} />
+          <Section title={TITLES.career} rows={career} columns={2} />
+          <Section title={TITLES.family} rows={family} columns={2} />
+          <Section title={TITLES.contact} rows={contact} columns={2} />
+        </>
+      );
+    }
+
+    // Labels and values meet at a centre line, like a wedding card
+    case "axis":
+      return (
+        <>
+          {name}
+          <div className="preview-top-row">
+            <div className="preview-details-column">
+              <Section rows={personal} />
+            </div>
+            {photo}
+          </div>
+          <Section title={TITLES.horoscope} rows={horoscope} />
+          <Section title={TITLES.career} rows={career} />
+          <Section title={TITLES.family} rows={family} />
+          <Section title={TITLES.contact} rows={contact} />
+        </>
+      );
+
     // "list" is label : value; "table" is the same order drawn as a table
     case "list":
     case "table":
@@ -258,7 +380,15 @@ export function BiodataPreview({ data, template }: Props) {
         <TemplateOrnaments template={template} />
         <div className="preview-inner-border">
           <div className="preview-header">
-            <img className="preview-ganpati" src={template.ganpati} alt="" />
+            <div className="preview-deity">
+              {template.flank && (
+                <img className="preview-flank" src={template.flank} alt="" />
+              )}
+              <img className="preview-ganpati" src={template.ganpati} alt="" />
+              {template.flank && (
+                <img className="preview-flank" src={template.flank} alt="" />
+              )}
+            </div>
             <div className="preview-mantra">॥ श्री गणेशाय नमः ॥</div>
           </div>
           <Details data={data} template={template} />
