@@ -3,7 +3,6 @@ export type FieldInputType =
   | "textarea"
   | "date"
   | "tel"
-  | "email"
   | "text"
   | "select";
 
@@ -28,7 +27,6 @@ export type Biodata = {
   relatives: string;
   address: string;
   phone: string;
-  email: string;
   rashi: string;
   nakshatra: string;
   mangal: string;
@@ -76,7 +74,6 @@ export const initialBiodata: Biodata = {
   relatives: "",
   address: "",
   phone: "",
-  email: "",
   rashi: "",
   nakshatra: "",
   mangal: "",

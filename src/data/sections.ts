@@ -36,7 +36,7 @@ export const sections: SectionConfig[] = [
     fields: [
       {
         key: "rashi",
-        label: "राशि",
+        label: "राशी",
         inputType: "select",
         options: [
           "मेष",
@@ -99,9 +99,9 @@ export const sections: SectionConfig[] = [
           "कळंब",
           "चिंच",
           "नाग",
-          "More (मोर)",
+          "मोर",
           "सूर्यफूल",
-          "सोने (Gold)",
+          "सोने",
           "हळद",
           "इतर",
         ],
@@ -200,7 +200,6 @@ export const sections: SectionConfig[] = [
     fields: [
       { key: "address", label: "सध्याचा पत्ता", inputType: "textarea", rows: 3 },
       { key: "phone", label: "फोन नंबर", inputType: "tel" },
-      { key: "email", label: "ईमेल", inputType: "email" },
     ],
   },
 ];

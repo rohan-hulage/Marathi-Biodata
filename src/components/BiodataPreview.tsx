@@ -1,8 +1,10 @@
-import type { Biodata, SectionConfig } from "../types/biodata";
+import type { Biodata } from "../types/biodata";
+import type { Template } from "../data/templates";
+import "./BiodataPreview.css";
 
 type Props = {
-  sections: SectionConfig[];
   data: Biodata;
+  template: Template;
 };
 
 const formatDate = (dateString?: string) => {
@@ -11,7 +13,7 @@ const formatDate = (dateString?: string) => {
   return year && month && day ? `${day}/${month}/${year}` : dateString;
 };
 
-export function BiodataPreview({ data }: Props) {
+export function BiodataPreview({ data, template }: Props) {
   const personalRows = [
     { label: "नाव", value: data.fullName },
     { label: "जन्म तारीख", value: formatDate(data.dob) },
@@ -30,7 +32,7 @@ export function BiodataPreview({ data }: Props) {
   const horoscopeRows = [
     { label: "राशी", value: data.rashi },
     { label: "नक्षत्र", value: data.nakshatra },
-    { label: "देव", value: data.devak },
+    { label: "देवक", value: data.devak },
     { label: "गोत्र", value: data.gotra },
     { label: "मंगळ", value: data.mangal },
     { label: "नाडी", value: data.nadi },
@@ -55,7 +57,6 @@ export function BiodataPreview({ data }: Props) {
   const contactRows = [
     { label: "पत्ता", value: data.address },
     { label: "फोन", value: data.phone },
-    { label: "ईमेल", value: data.email },
   ].filter((row) => row.value?.trim());
 
   const renderRows = (rows: { label: string; value?: string }[]) =>
@@ -63,22 +64,45 @@ export function BiodataPreview({ data }: Props) {
       <div key={row.label} className="preview-data-row">
         <div className="preview-label">{row.label}</div>
         <div className="preview-colon">:</div>
-        <div className="preview-value">{row.value}</div>
+        <div className="preview-value">{row.value?.trim()}</div>
       </div>
     ));
 
   return (
-    <div className="preview-container">
+    <div className={`preview-container template-${template.id}`}>
       <div className="preview-outer-border">
+        {template.corner &&
+          ["tl", "tr", "bl", "br"].map((corner) => (
+            <img
+              key={corner}
+              className={`preview-ornament preview-corner preview-corner-${corner}`}
+              src={template.corner}
+              alt=""
+            />
+          ))}
+        {template.band &&
+          ["top", "bottom"].map((edge) => (
+            <img
+              key={edge}
+              className={`preview-ornament preview-band preview-band-${edge}`}
+              src={template.band}
+              alt=""
+            />
+          ))}
         <div className="preview-inner-border">
-          <div className="preview-crest">ॐ</div>
-          <div className="preview-mantra">॥ श्री गणेशाय नमः ॥</div>
-          <div className="preview-subtitle">वैयक्तिक माहिती</div>
+          <div className="preview-header">
+            <div className="preview-crest">ॐ</div>
+            <div className="preview-mantra">॥ श्री गणेशाय नमः ॥</div>
+            <div className="preview-subtitle">वैयक्तिक माहिती</div>
+          </div>
           <div className="preview-top-row">
             <div className="preview-details-column">
               {renderRows(personalRows)}
             </div>
-            <div className="preview-photo-panel">
+            <div
+              className="preview-photo-panel"
+              data-pdf-hidden={data.photoData ? undefined : true}
+            >
               {data.photoData ? (
                 <img src={data.photoData} alt="Photo" />
               ) : (
